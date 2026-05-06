@@ -1,0 +1,18 @@
+function Suggestion(_attribute, _data){
+    if(!fhs_account.isEmpty(fhs_account.myInfo)){
+	$jq.ajax({
+	    url: "/personal/api/personalization/suggestion",
+	    method : 'post',
+	    dataType : "json",
+	    contentType: "application/json; charset=utf-8",
+	    data: JSON.stringify({
+		session: fhs_account.myInfo['session_id'],
+		attribute: _attribute,
+		data: _data,
+		c_id: fhs_account.myInfo['customer_id']
+	    }),
+	    success: function(data)
+	    {}
+	});
+    }
+}
